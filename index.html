@@ -1,1090 +1,1104 @@
-﻿HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Western Europe 2026 | Travel Hub</title>
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
- <style>
-   :root {
-     --terracotta: #D96B43;
-     --terracotta-dark: #B8502A;
-     --terracotta-light: #FBF0EB;
-     --azure: #1A4B75;
-     --azure-dark: #123352;
-     --azure-light: #EBF3FA;
-     --sand-bg: #F9F7F2;
-     --card-bg: #FFFFFF;
-     --olive: #5A7854;
-     --olive-light: #EEF3ED;
-     --charcoal: #232B38;
-     --muted: #6B7280;
-     --border: #E8E2D9;
-     --gold: #C2922E;
-     --gold-light: #FEF9EE;
-     --shadow-sm: 0 2px 8px rgba(35, 43, 56, 0.04);
-     --shadow-md: 0 8px 24px rgba(35, 43, 56, 0.08);
-     --radius-sm: 8px;
-     --radius-md: 14px;
-     --radius-lg: 20px;
-   }
-   * { box-sizing: border-box; margin: 0; padding: 0; }
-   body {
-     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-     background-color: var(--sand-bg);
-     color: var(--charcoal);
-     line-height: 1.6;
-     -webkit-font-smoothing: antialiased;
-   }
-   h1, h2, h3, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-   a { color: var(--azure); text-decoration: none; transition: all 0.2s ease; }
-   a:hover { color: var(--terracotta); text-decoration: underline; }
-   header {
-     background-color: #FFFFFF;
-     border-bottom: 1px solid var(--border);
-     position: sticky;
-     top: 0;
-     z-index: 1000;
-     box-shadow: var(--shadow-sm);
-   }
-   .nav-container {
-     max-width: 1200px;
-     margin: 0 auto;
-     padding: 0.85rem 1.5rem;
-     display: flex;
-     justify-content: space-between;
-     align-items: center;
-     flex-wrap: wrap;
-     gap: 1rem;
-   }
-   .logo-area { display: flex; align-items: center; gap: 0.75rem; }
-   .logo-badge {
-     background: linear-gradient(135deg, var(--terracotta), var(--azure));
-     color: white;
-     font-weight: 700;
-     font-size: 0.85rem;
-     padding: 0.35rem 0.65rem;
-     border-radius: var(--radius-sm);
-     letter-spacing: 0.5px;
-   }
-   .logo-title {
-     font-size: 1.15rem;
-     font-weight: 700;
-     color: var(--azure-dark);
-     font-family: 'Playfair Display', serif;
-   }
-   nav ul { display: flex; list-style: none; gap: 1rem; align-items: center; }
-   nav ul li a {
-     font-size: 0.88rem;
-     font-weight: 600;
-     color: var(--charcoal);
-     padding: 0.4rem 0.65rem;
-     border-radius: var(--radius-sm);
-     transition: all 0.2s;
-   }
-   nav ul li a:hover, nav ul li a.active {
-     background-color: var(--terracotta-light);
-     color: var(--terracotta-dark);
-     text-decoration: none;
-   }
-   .hero {
-     background: linear-gradient(180deg, rgba(26, 75, 117, 0.04) 0%, rgba(217, 107, 67, 0.06) 100%), #FFFFFF;
-     border-bottom: 1px solid var(--border);
-     padding: 3.5rem 1.5rem 2.5rem;
-     text-align: center;
-   }
-   .hero-container { max-width: 860px; margin: 0 auto; }
-   .trip-tag {
-     display: inline-flex;
-     align-items: center;
-     gap: 0.5rem;
-     background-color: var(--olive-light);
-     color: var(--olive);
-     font-weight: 600;
-     font-size: 0.85rem;
-     padding: 0.35rem 0.9rem;
-     border-radius: 999px;
-     margin-bottom: 1rem;
-     text-transform: uppercase;
-     letter-spacing: 0.75px;
-   }
-   .hero h1 { font-size: 2.75rem; font-weight: 700; color: var(--azure-dark); margin-bottom: 0.75rem; line-height: 1.2; }
-   .hero p.subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.75rem; }
-   .route-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
-   .pill {
-     background: #FFFFFF;
-     border: 1px solid var(--border);
-     padding: 0.5rem 1rem;
-     border-radius: var(--radius-md);
-     font-size: 0.88rem;
-     font-weight: 600;
-     color: var(--charcoal);
-     box-shadow: var(--shadow-sm);
-   }
-   .pill-highlight {
-     border-color: var(--terracotta);
-     color: var(--terracotta-dark);
-     background-color: var(--terracotta-light);
-   }
-   main { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
-   .section-header {
-     margin-bottom: 1.75rem;
-     display: flex;
-     justify-content: space-between;
-     align-items: flex-end;
-     flex-wrap: wrap;
-     gap: 1rem;
-     border-bottom: 2px solid var(--border);
-     padding-bottom: 0.75rem;
-   }
-   .section-title { font-size: 1.85rem; color: var(--azure-dark); }
-   .section-desc { color: var(--muted); font-size: 0.95rem; }
-   .tab-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
-   .tab-btn {
-     background: #FFFFFF;
-     border: 1px solid var(--border);
-     padding: 0.65rem 1.25rem;
-     border-radius: var(--radius-md);
-     font-weight: 600;
-     font-size: 0.92rem;
-     color: var(--charcoal);
-     cursor: pointer;
-     white-space: nowrap;
-     transition: all 0.2s ease;
-   }
-   .tab-btn:hover { border-color: var(--terracotta); color: var(--terracotta-dark); }
-   .tab-btn.active { background-color: var(--azure); color: #FFFFFF; border-color: var(--azure); box-shadow: var(--shadow-sm); }
-   .timeline-list { display: flex; flex-direction: column; gap: 1.75rem; }
-   .day-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
-   .day-header {
-     display: flex;
-     justify-content: space-between;
-     align-items: flex-start;
-     margin-bottom: 1rem;
-     flex-wrap: wrap;
-     gap: 0.75rem;
-     border-bottom: 1px dashed var(--border);
-     padding-bottom: 0.75rem;
-   }
-   .day-date-badge {
-     background-color: var(--terracotta-light);
-     color: var(--terracotta-dark);
-     font-size: 0.8rem;
-     font-weight: 700;
-     padding: 0.3rem 0.65rem;
-     border-radius: var(--radius-sm);
-     text-transform: uppercase;
-   }
-   .day-destination-tag {
-     background-color: var(--azure-light);
-     color: var(--azure);
-     font-size: 0.8rem;
-     font-weight: 600;
-     padding: 0.3rem 0.65rem;
-     border-radius: var(--radius-sm);
-   }
-   .day-title { font-size: 1.35rem; color: var(--azure-dark); font-weight: 700; }
-   .day-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
-   .slot-block {
-     background: var(--sand-bg);
-     padding: 1rem 1.15rem;
-     border-radius: var(--radius-md);
-     border-left: 3px solid var(--terracotta);
-   }
-   .slot-block.afternoon { border-left-color: var(--azure); }
-   .slot-block.evening { border-left-color: var(--olive); }
-   .slot-time { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 0.25rem; }
-   .slot-activity { font-size: 0.95rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.35rem; }
-   .slot-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-   .badge-confirm { display: inline-block; background: #E6F4EA; color: #137333; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; margin-top: 0.35rem; }
-   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
-   .logistics-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); }
-   .card-type-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
-   .logistics-title { font-size: 1.2rem; color: var(--azure-dark); font-weight: 700; margin-bottom: 0.75rem; }
-   .data-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #F0EBE1; font-size: 0.9rem; }
-   .data-row:last-child { border-bottom: none; }
-   .data-label { color: var(--muted); font-weight: 500; }
-   .data-val { font-weight: 600; color: var(--charcoal); text-align: right; }
-   .data-code { font-family: monospace; background: var(--terracotta-light); color: var(--terracotta-dark); padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700; }
-   
-   /* Budget KPI Grid */
-   .budget-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
-   .kpi-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border-left: 5px solid var(--azure); }
-   .kpi-card.booked { border-left-color: var(--olive); }
-   .kpi-card.pending { border-left-color: var(--terracotta); }
-   .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.35rem; }
-   .kpi-amount { font-size: 2rem; font-weight: 700; color: var(--azure-dark); font-family: 'Playfair Display', serif; }
-   .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
-   .budget-breakdown-bar { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem; }
-   .bar-segments { height: 18px; border-radius: 999px; overflow: hidden; display: flex; margin: 1rem 0 0.85rem; background: #EAE5DC; }
-   .bar-seg { height: 100%; }
-   .seg-lodging { background-color: var(--azure); }
-   .seg-flights { background-color: var(--terracotta); }
-   .seg-transport { background-color: var(--olive); }
-   .seg-activities { background-color: var(--gold); }
-   .bar-legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.85rem; font-weight: 600; }
-   .legend-item { display: flex; align-items: center; gap: 0.4rem; }
-   .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
-   .table-wrapper { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
-   table.budget-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
-   table.budget-table th { background: var(--sand-bg); color: var(--azure-dark); font-weight: 700; padding: 0.9rem 1.25rem; border-bottom: 2px solid var(--border); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
-   table.budget-table td { padding: 0.85rem 1.25rem; border-bottom: 1px solid #F0EBE1; color: var(--charcoal); }
-   table.budget-table tr:last-child td { border-bottom: none; }
-   .status-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; }
-   .status-confirmed { background-color: #E6F4EA; color: #137333; }
-   .status-pending { background-color: #FEF7E0; color: #B06000; }
-   
-   .checklist-wrapper { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
-   .progress-container { margin-bottom: 2rem; background: var(--sand-bg); padding: 1.25rem; border-radius: var(--radius-md); }
-   .progress-info { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.5rem; }
-   .progress-bar-bg { height: 12px; background-color: #E2DBD0; border-radius: 999px; overflow: hidden; }
-   .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--olive), var(--azure)); width: 0%; transition: width 0.3s ease; border-radius: 999px; }
-   .checklist-controls { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-   .btn-action { background: var(--sand-bg); border: 1px solid var(--border); color: var(--charcoal); padding: 0.45rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
-   .btn-action:hover { background: var(--azure); color: white; border-color: var(--azure); }
-   .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
-   .category-title { font-size: 1.1rem; color: var(--azure-dark); margin-bottom: 0.85rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--terracotta-light); }
-   .check-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0; font-size: 0.92rem; cursor: pointer; user-select: none; }
-   .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--terracotta); cursor: pointer; }
-   .check-item.checked span { text-decoration: line-through; color: #9CA3AF; }
-   .emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
-   .alert-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.35rem; border-top: 4px solid var(--azure); box-shadow: var(--shadow-sm); }
-   .alert-card.warning { border-top-color: #E65100; background: #FFF8F0; }
-   .alert-card.success { border-top-color: var(--olive); }
-   .alert-card h4 { font-size: 1.05rem; color: var(--charcoal); margin-bottom: 0.5rem; }
-   .alert-card p, .alert-card ul { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
-   .alert-card ul { list-style-position: inside; margin-top: 0.4rem; }
-   footer { background: #FFFFFF; border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
-   @media (max-width: 768px) {
-     .hero h1 { font-size: 2rem; }
-     .nav-container { flex-direction: column; align-items: flex-start; }
-     nav ul { flex-wrap: wrap; gap: 0.5rem; }
-     .day-card { padding: 1.25rem; }
-   }
- </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Western Europe 2026 | Travel Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --terracotta: #D96B43;
+      --terracotta-dark: #B8502A;
+      --terracotta-light: #FBF0EB;
+      --azure: #1A4B75;
+      --azure-dark: #123352;
+      --azure-light: #EBF3FA;
+      --sand-bg: #F9F7F2;
+      --card-bg: #FFFFFF;
+      --olive: #5A7854;
+      --olive-light: #EEF3ED;
+      --charcoal: #232B38;
+      --muted: #6B7280;
+      --border: #E8E2D9;
+      --gold: #C2922E;
+      --gold-light: #FEF9EE;
+      --shadow-sm: 0 2px 8px rgba(35, 43, 56, 0.04);
+      --shadow-md: 0 8px 24px rgba(35, 43, 56, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--sand-bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: var(--azure); text-decoration: none; transition: all 0.2s ease; }
+    a:hover { color: var(--terracotta); text-decoration: underline; }
+    header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-area { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--terracotta), var(--azure));
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+    }
+    .logo-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--azure-dark);
+      font-family: 'Playfair Display', serif;
+    }
+    nav ul { display: flex; list-style: none; gap: 1rem; align-items: center; }
+    nav ul li a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active {
+      background-color: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      text-decoration: none;
+    }
+    .hero {
+      background: linear-gradient(180deg, rgba(26, 75, 117, 0.04) 0%, rgba(217, 107, 67, 0.06) 100%), #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+    .hero-container { max-width: 860px; margin: 0 auto; }
+    .trip-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--olive-light);
+      color: var(--olive);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.75px;
+    }
+    .hero h1 { font-size: 2.75rem; font-weight: 700; color: var(--azure-dark); margin-bottom: 0.75rem; line-height: 1.2; }
+    .hero p.subtitle { font-size: 1.15rem; color: var(--muted); margin-bottom: 1.75rem; }
+    .route-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; }
+    .pill {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      box-shadow: var(--shadow-sm);
+    }
+    .pill-highlight {
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+      background-color: var(--terracotta-light);
+    }
+    main { max-width: 1200px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .section-header {
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .section-title { font-size: 1.85rem; color: var(--azure-dark); }
+    .section-desc { color: var(--muted); font-size: 0.95rem; }
+    .tab-bar { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+    .tab-btn {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--charcoal);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--terracotta); color: var(--terracotta-dark); }
+    .tab-btn.active { background-color: var(--azure); color: #FFFFFF; border-color: var(--azure); box-shadow: var(--shadow-sm); }
+    .timeline-list { display: flex; flex-direction: column; gap: 1.75rem; }
+    .day-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); }
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 0.75rem;
+    }
+    .day-date-badge {
+      background-color: var(--terracotta-light);
+      color: var(--terracotta-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+    .day-destination-tag {
+      background-color: var(--azure-light);
+      color: var(--azure);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+    .day-title { font-size: 1.35rem; color: var(--azure-dark); font-weight: 700; }
+    .day-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1rem; }
+    .slot-block {
+      background: var(--sand-bg);
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--terracotta);
+    }
+    .slot-block.afternoon { border-left-color: var(--azure); }
+    .slot-block.evening { border-left-color: var(--olive); }
+    .slot-time { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 0.25rem; }
+    .slot-activity { font-size: 0.95rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.35rem; }
+    .slot-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .badge-confirm { display: inline-block; background: #E6F4EA; color: #137333; font-size: 0.75rem; font-weight: 700; padding: 0.15rem 0.45rem; border-radius: 4px; margin-top: 0.35rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+    .logistics-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); }
+    .card-type-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .logistics-title { font-size: 1.2rem; color: var(--azure-dark); font-weight: 700; margin-bottom: 0.75rem; }
+    .data-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #F0EBE1; font-size: 0.9rem; }
+    .data-row:last-child { border-bottom: none; }
+    .data-label { color: var(--muted); font-weight: 500; }
+    .data-val { font-weight: 600; color: var(--charcoal); text-align: right; }
+    .data-code { font-family: monospace; background: var(--terracotta-light); color: var(--terracotta-dark); padding: 0.15rem 0.45rem; border-radius: 4px; font-weight: 700; }
+    
+    /* Budget KPI Grid */
+    .budget-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+    .kpi-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); border-left: 5px solid var(--azure); }
+    .kpi-card.booked { border-left-color: var(--olive); }
+    .kpi-card.pending { border-left-color: var(--terracotta); }
+    .kpi-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.35rem; }
+    .kpi-amount { font-size: 2rem; font-weight: 700; color: var(--azure-dark); font-family: 'Playfair Display', serif; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+    .budget-breakdown-bar { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem; }
+    .bar-segments { height: 18px; border-radius: 999px; overflow: hidden; display: flex; margin: 1rem 0 0.85rem; background: #EAE5DC; }
+    .bar-seg { height: 100%; }
+    .seg-lodging { background-color: var(--azure); }
+    .seg-flights { background-color: var(--terracotta); }
+    .seg-transport { background-color: var(--olive); }
+    .seg-activities { background-color: var(--gold); }
+    .bar-legend { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.85rem; font-weight: 600; }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .table-wrapper { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
+    table.budget-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    table.budget-table th { background: var(--sand-bg); color: var(--azure-dark); font-weight: 700; padding: 0.9rem 1.25rem; border-bottom: 2px solid var(--border); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    table.budget-table td { padding: 0.85rem 1.25rem; border-bottom: 1px solid #F0EBE1; color: var(--charcoal); }
+    table.budget-table tr:last-child td { border-bottom: none; }
+    .status-badge { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 4px; text-transform: uppercase; }
+    .status-confirmed { background-color: #E6F4EA; color: #137333; }
+    .status-pending { background-color: #FEF7E0; color: #B06000; }
+    
+    .checklist-wrapper { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-sm); margin-bottom: 2.5rem; }
+    .progress-container { margin-bottom: 2rem; background: var(--sand-bg); padding: 1.25rem; border-radius: var(--radius-md); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .progress-bar-bg { height: 12px; background-color: #E2DBD0; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--olive), var(--azure)); width: 0%; transition: width 0.3s ease; border-radius: 999px; }
+    .checklist-controls { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .btn-action { background: var(--sand-bg); border: 1px solid var(--border); color: var(--charcoal); padding: 0.45rem 0.9rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .btn-action:hover { background: var(--azure); color: white; border-color: var(--azure); }
+    .checklist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.75rem; }
+    .category-title { font-size: 1.1rem; color: var(--azure-dark); margin-bottom: 0.85rem; padding-bottom: 0.35rem; border-bottom: 2px solid var(--terracotta-light); }
+    .check-item { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0; font-size: 0.92rem; cursor: pointer; user-select: none; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--terracotta); cursor: pointer; }
+    .check-item.checked span { text-decoration: line-through; color: #9CA3AF; }
+    .emergency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    .alert-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.35rem; border-top: 4px solid var(--azure); box-shadow: var(--shadow-sm); }
+    .alert-card.warning { border-top-color: #E65100; background: #FFF8F0; }
+    .alert-card.success { border-top-color: var(--olive); }
+    .alert-card.policy { border-top-color: var(--gold); background: var(--gold-light); }
+    .alert-card h4 { font-size: 1.05rem; color: var(--charcoal); margin-bottom: 0.5rem; }
+    .alert-card p, .alert-card ul { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+    .alert-card ul { list-style-position: inside; margin-top: 0.4rem; }
+    footer { background: #FFFFFF; border-top: 1px solid var(--border); padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .nav-container { flex-direction: column; align-items: flex-start; }
+      nav ul { flex-wrap: wrap; gap: 0.5rem; }
+      .day-card { padding: 1.25rem; }
+    }
+  </style>
 </head>
 <body>
- <header>
-   <div class="nav-container">
-     <div class="logo-area">
-       <span class="logo-badge">SEPT 2026</span>
-       <span class="logo-title">Brian & Cynthia | Western Europe Journey</span>
-     </div>
-     <nav>
-       <ul>
-         <li><a href="#itinerary" class="active">Itinerary</a></li>
-         <li><a href="#logistics">Logistics Hub</a></li>
-         <li><a href="#budget">Budget & Spend</a></li>
-         <li><a href="#packing">Packing & Prep</a></li>
-         <li><a href="#reference">Quick Reference</a></li>
-       </ul>
-     </nav>
-   </div>
- </header>
+  <header>
+    <div class="nav-container">
+      <div class="logo-area">
+        <span class="logo-badge">SEPT 2026</span>
+        <span class="logo-title">Brian & Cynthia | Western Europe Journey</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#itinerary" class="active">Itinerary</a></li>
+          <li><a href="#logistics">Logistics Hub</a></li>
+          <li><a href="#budget">Budget & Spend</a></li>
+          <li><a href="#packing">Packing & Prep</a></li>
+          <li><a href="#reference">Quick Reference</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
- <section class="hero">
-   <div class="hero-container">
-     <span class="trip-tag">✨ 15-Day Adventure & Work Trip</span>
-     <h1>Spain, Andorra, Mallorca & French Riviera</h1>
-     <p class="subtitle">September 15 – September 30, 2026 • Curated schedule, flight cards, budget tracker, and travel essentials.</p>
-     <div class="route-pills">
-       <div class="pill">🛫 Washington IAD</div>
-       <div class="pill">🇪🇸 Barcelona (Work)</div>
-       <div class="pill pill-highlight">🇦🇩 Andorra (Pyrenees)</div>
-       <div class="pill pill-highlight">🏖️ Mallorca (Balearics)</div>
-       <div class="pill pill-highlight">🇫🇷 French Riviera (Nice)</div>
-       <div class="pill">🛬 Washington IAD</div>
-     </div>
-   </div>
- </section>
+  <section class="hero">
+    <div class="hero-container">
+      <span class="trip-tag">✨ 15-Day Adventure & Work Trip</span>
+      <h1>Spain, Andorra, Mallorca & French Riviera</h1>
+      <p class="subtitle">September 15 – September 30, 2026 • Curated schedule, flight cards, budget tracker, and travel essentials.</p>
+      <div class="route-pills">
+        <div class="pill">🛫 Washington IAD</div>
+        <div class="pill">🇪🇸 Barcelona (Work)</div>
+        <div class="pill pill-highlight">🇦🇩 Andorra (Pyrenees)</div>
+        <div class="pill pill-highlight">🏖️ Mallorca (Balearics)</div>
+        <div class="pill pill-highlight">🇫🇷 French Riviera (Nice)</div>
+        <div class="pill">🛬 Washington IAD</div>
+      </div>
+    </div>
+  </section>
 
- <main>
-   <!-- SECTION 1: INTERACTIVE TIMELINE -->
-   <section id="itinerary">
-     <div class="section-header">
-       <div>
-         <h2 class="section-title">Day-to-Day Itinerary</h2>
-         <p class="section-desc">Click tabs to filter by destination or explore the full chronological timeline.</p>
-       </div>
-     </div>
+  <main>
+    <!-- SECTION 1: INTERACTIVE TIMELINE -->
+    <section id="itinerary">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Day-to-Day Itinerary</h2>
+          <p class="section-desc">Click tabs to filter by destination or explore the full chronological timeline.</p>
+        </div>
+      </div>
 
-     <div class="tab-bar">
-       <button class="tab-btn active" onclick="filterTimeline('all', this)">🌍 All 15 Days</button>
-       <button class="tab-btn" onclick="filterTimeline('barcelona', this)">🇪🇸 Barcelona (Work)</button>
-       <button class="tab-btn" onclick="filterTimeline('andorra', this)">🇦🇩 Andorra (Pyrenees)</button>
-       <button class="tab-btn" onclick="filterTimeline('mallorca', this)">🏝️ Mallorca (Balearics)</button>
-       <button class="tab-btn" onclick="filterTimeline('riviera', this)">🇫🇷 French Riviera</button>
-     </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="filterTimeline('all', this)">🌍 All 15 Days</button>
+        <button class="tab-btn" onclick="filterTimeline('barcelona', this)">🇪🇸 Barcelona (Work)</button>
+        <button class="tab-btn" onclick="filterTimeline('andorra', this)">🇦🇩 Andorra (Pyrenees)</button>
+        <button class="tab-btn" onclick="filterTimeline('mallorca', this)">🏝️ Mallorca (Balearics)</button>
+        <button class="tab-btn" onclick="filterTimeline('riviera', this)">🇫🇷 French Riviera</button>
+      </div>
 
-     <div class="timeline-list">
-       <!-- Day 1 -->
-       <div class="day-card" data-category="barcelona">
-         <div class="day-header">
-           <div><span class="day-date-badge">Tue, Sep 15</span><h3 class="day-title">Departure from Washington, D.C.</h3></div>
-           <span class="day-destination-tag">Transit & Flight</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Evening • 6:30 PM</div>
-             <div class="slot-activity">Flight UA 992 (IAD ➔ BCN)</div>
-             <div class="slot-desc">Depart Washington Dulles on United Airlines. Overnight transatlantic flight landing Wednesday morning at 8:20 AM in Barcelona.</div>
-             <span class="badge-confirm">Confirmation: JRNCF3</span>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Logistics</div>
-             <div class="slot-activity">IAD Airport Parking</div>
-             <div class="slot-desc">Pre-reserved Dulles terminal parking for the duration of the journey ($225.00).</div>
-           </div>
-         </div>
-       </div>
+      <div class="timeline-list">
+        <!-- Day 1 -->
+        <div class="day-card" data-category="barcelona">
+          <div class="day-header">
+            <div><span class="day-date-badge">Tue, Sep 15</span><h3 class="day-title">Departure from Washington, D.C.</h3></div>
+            <span class="day-destination-tag">Transit & Flight</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Evening • 6:30 PM</div>
+              <div class="slot-activity">Flight UA 992 (IAD ➔ BCN)</div>
+              <div class="slot-desc">Depart Washington Dulles on United Airlines. Overnight transatlantic flight landing Wednesday morning at 8:20 AM in Barcelona.</div>
+              <span class="badge-confirm">Confirmation: JRNCF3</span>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Logistics</div>
+              <div class="slot-activity">IAD Airport Parking</div>
+              <div class="slot-desc">Pre-reserved Dulles terminal parking for the duration of the journey ($240.00).</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 2 -->
-       <div class="day-card" data-category="barcelona">
-         <div class="day-header">
-           <div><span class="day-date-badge">Wed, Sep 16</span><h3 class="day-title">Arrival in Barcelona & Welcome Reception</h3></div>
-           <span class="day-destination-tag">Barcelona, Spain</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 8:20 AM</div>
-             <div class="slot-activity">Landing & Hotel Check-in</div>
-             <div class="slot-desc">Arrive at BCN Airport. Transfer and check into <a href="https://majestichotelgroup.com/en/barcelona/hotel-majestic" target="_blank">Majestic Hotel and Spa</a> on Passeig de Gràcia. Free afternoon to rest.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity"><a href="https://web.cvent.com/event/bb7eb96f-693a-4f99-9f47-26a3d651223c/websitePage:e6f3d1c4-999e-430d-88b1-ff7260bf819e" target="_blank">Welcome Reception</a></div>
-             <div class="slot-desc">Mediterranean Ballroom fiesta theme event for opening evening.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 2 -->
+        <div class="day-card" data-category="barcelona">
+          <div class="day-header">
+            <div><span class="day-date-badge">Wed, Sep 16</span><h3 class="day-title">Arrival in Barcelona & Welcome Reception</h3></div>
+            <span class="day-destination-tag">Barcelona, Spain</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 8:20 AM</div>
+              <div class="slot-activity">Landing & Hotel Check-in</div>
+              <div class="slot-desc">Arrive at BCN Airport. Transfer and check into <a href="https://majestichotelgroup.com/en/barcelona/hotel-majestic" target="_blank">Majestic Hotel and Spa</a> on Passeig de Gràcia. Free afternoon to rest.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity"><a href="https://web.cvent.com/event/bb7eb96f-693a-4f99-9f47-26a3d651223c/websitePage:e6f3d1c4-999e-430d-88b1-ff7260bf819e" target="_blank">Welcome Reception</a></div>
+              <div class="slot-desc">Mediterranean Ballroom fiesta theme event for opening evening.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 3 -->
-       <div class="day-card" data-category="barcelona">
-         <div class="day-header">
-           <div><span class="day-date-badge">Thu, Sep 17</span><h3 class="day-title">Catamaran Sailing & Gala Dinner</h3></div>
-           <span class="day-destination-tag">Barcelona, Spain</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 10:00 AM</div>
-             <div class="slot-activity">Sailing Catamaran Excursion</div>
-             <div class="slot-desc">4-hour coastal cruise along the Barcelona shoreline with lunch onboard.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Gala Restaurant Experience</div>
-             <div class="slot-desc">Special dining experience with work group. Attire: Smart casual.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 3 -->
+        <div class="day-card" data-category="barcelona">
+          <div class="day-header">
+            <div><span class="day-date-badge">Thu, Sep 17</span><h3 class="day-title">Catamaran Sailing & Gala Dinner</h3></div>
+            <span class="day-destination-tag">Barcelona, Spain</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 10:00 AM</div>
+              <div class="slot-activity">Sailing Catamaran Excursion</div>
+              <div class="slot-desc">4-hour coastal cruise along the Barcelona shoreline with lunch onboard.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Gala Restaurant Experience</div>
+              <div class="slot-desc">Special dining experience with work group. Attire: Smart casual.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 4 -->
-       <div class="day-card" data-category="barcelona">
-         <div class="day-header">
-           <div><span class="day-date-badge">Fri, Sep 18</span><h3 class="day-title">Gaudí Architectural Tour & Awards Night</h3></div>
-           <span class="day-destination-tag">Barcelona, Spain</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Day • 10:00 AM</div>
-             <div class="slot-activity">In the Footsteps of Gaudí</div>
-             <div class="slot-desc">7-hour guided architectural exploration covering Sagrada Família, Park Güell, and Casa Batlló with lunch.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Awards Night Gala</div>
-             <div class="slot-desc">Formal evening reception and awards ceremony. Attire: Cocktail / Suit.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 4 -->
+        <div class="day-card" data-category="barcelona">
+          <div class="day-header">
+            <div><span class="day-date-badge">Fri, Sep 18</span><h3 class="day-title">Gaudí Architectural Tour & Awards Night</h3></div>
+            <span class="day-destination-tag">Barcelona, Spain</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Day • 10:00 AM</div>
+              <div class="slot-activity">In the Footsteps of Gaudí</div>
+              <div class="slot-desc">7-hour guided architectural exploration covering Sagrada Família, Park Güell, and Casa Batlló with lunch.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Awards Night Gala</div>
+              <div class="slot-desc">Formal evening reception and awards ceremony. Attire: Cocktail / Suit.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 5 -->
-       <div class="day-card" data-category="barcelona">
-         <div class="day-header">
-           <div><span class="day-date-badge">Sat, Sep 19</span><h3 class="day-title">Free Exploration in Barcelona</h3></div>
-           <span class="day-destination-tag">Barcelona, Spain</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">All Day</div>
-             <div class="slot-activity">Gothic Quarter & El Born</div>
-             <div class="slot-desc">Leisure day for self-guided walks, shopping on Passeig de Gràcia, visiting La Boqueria Market, and seaside tapas.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 5 -->
+        <div class="day-card" data-category="barcelona">
+          <div class="day-header">
+            <div><span class="day-date-badge">Sat, Sep 19</span><h3 class="day-title">Free Exploration in Barcelona</h3></div>
+            <span class="day-destination-tag">Barcelona, Spain</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">All Day</div>
+              <div class="slot-activity">Gothic Quarter & El Born</div>
+              <div class="slot-desc">Leisure day for self-guided walks, shopping on Passeig de Gràcia, visiting La Boqueria Market, and seaside tapas.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 6 -->
-       <div class="day-card" data-category="andorra">
-         <div class="day-header">
-           <div><span class="day-date-badge">Sun, Sep 20</span><h3 class="day-title">Pyrenees Scenic Drive & Andorra Arrival</h3></div>
-           <span class="day-destination-tag">Andorra & Pyrenees</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 10:30 AM</div>
-             <div class="slot-activity">Car Pick-Up & Mountain Drive</div>
-             <div class="slot-desc">Pick up Europcar rental at BCN Terminal 1 ($178.46). Drive C-16 through Cadí-Moixeró foothills. Scenic stop in medieval Bagà or Cardona.</div>
-             <span class="badge-confirm">Rental Conf: 1205215153</span>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon • 3:00 PM</div>
-             <div class="slot-activity"><a href="https://www.hotel-metropolis.com/en" target="_blank">Hotel Metropolis</a> & <a href="https://www.caldea.com/en/premium" target="_blank">Caldea Inúu Spa</a></div>
-             <div class="slot-desc">Check into hotel in Escaldes-Engordany ($193.56). Unwind in the adults-only outdoor thermal lagoons fed by Pyrenean hot springs.</div>
-             <span class="badge-confirm">Hotel Conf: 9094167545949</span>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Dinner • 8:00 PM</div>
-             <div class="slot-activity">Mountain Gastronomy at <a href="https://bordaestevetandorra.com/" target="_blank">Borda Estevet</a></div>
-             <div class="slot-desc">Historic rustic stone barn serving Txuleton steaks, Trinxat de la Cerdanya, and mountain sausages over oak embers.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 6 -->
+        <div class="day-card" data-category="andorra">
+          <div class="day-header">
+            <div><span class="day-date-badge">Sun, Sep 20</span><h3 class="day-title">Pyrenees Scenic Drive & Andorra Arrival</h3></div>
+            <span class="day-destination-tag">Andorra & Pyrenees</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 10:30 AM</div>
+              <div class="slot-activity">Car Pick-Up & Mountain Drive</div>
+              <div class="slot-desc">Pick up Europcar rental at BCN Terminal 1 ($178.46). Drive C-16 through Cadí-Moixeró foothills. Scenic stop in medieval Bagà or Cardona.</div>
+              <span class="badge-confirm">Rental Conf: 1205215153</span>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon • 3:00 PM</div>
+              <div class="slot-activity"><a href="https://www.hotel-metropolis.com/en" target="_blank">Hotel Metropolis</a> & <a href="https://www.caldea.com/en/premium" target="_blank">Caldea Inúu Spa</a></div>
+              <div class="slot-desc">Check into hotel in Escaldes-Engordany ($203.00). Unwind in the adults-only outdoor thermal lagoons fed by Pyrenean hot springs.</div>
+              <span class="badge-confirm">Hotel Conf: 9094167545949</span>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Dinner • 8:00 PM</div>
+              <div class="slot-activity">Mountain Gastronomy at <a href="https://bordaestevetandorra.com/" target="_blank">Borda Estevet</a></div>
+              <div class="slot-desc">Historic rustic stone barn serving Txuleton steaks, Trinxat de la Cerdanya, and mountain sausages over oak embers.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 7 -->
-       <div class="day-card" data-category="andorra">
-         <div class="day-header">
-           <div><span class="day-date-badge">Mon, Sep 21</span><h3 class="day-title">Suspension Bridges, High Peaks & Glacial Lakes</h3></div>
-           <span class="day-destination-tag">Andorra</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 9:30 AM</div>
-             <div class="slot-activity"><a href="https://www.ponttibetacanillo.com/" target="_blank">Pont Tibetà</a> & <a href="https://www.ponttibetacanillo.com/" target="_blank">Roc del Quer</a></div>
-             <div class="slot-desc">Walk the 603m pedestrian suspension bridge 158m over the valley, followed by the cantilevered glass-floor viewpoint.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon • 1:30 PM</div>
-             <div class="slot-activity"><a href="https://www.ordinoarcalis.com/en/tristaina-solar-viewpoint" target="_blank">Solar Viewpoint</a> & <a href="https://visitandorra.com/en/nature--sports/hiking-route-estanys-de-tristaina/" target="_blank">Tristaina Lakes</a></div>
-             <div class="slot-desc">Take the gondola to the 2,701m sundial peak in Ordino Arcalís, then complete the scenic 2.7-mile glacial lake loop trail.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Shopping Mile & Dinner at <a href="https://bordaraubertdotcom.wordpress.com/" target="_blank">Borda Raubert</a></div>
-             <div class="slot-desc">Duty-free boutique shopping along Vivand avenue, followed by slow-roasted mountain kid goat and Pyrenean cheeses.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 7 -->
+        <div class="day-card" data-category="andorra">
+          <div class="day-header">
+            <div><span class="day-date-badge">Mon, Sep 21</span><h3 class="day-title">Suspension Bridges, High Peaks & Glacial Lakes</h3></div>
+            <span class="day-destination-tag">Andorra</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 9:30 AM</div>
+              <div class="slot-activity"><a href="https://www.ponttibetacanillo.com/" target="_blank">Pont Tibetà</a> & <a href="https://www.ponttibetacanillo.com/" target="_blank">Roc del Quer</a></div>
+              <div class="slot-desc">Walk the 603m pedestrian suspension bridge 158m over the valley, followed by the cantilevered glass-floor viewpoint.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon • 1:30 PM</div>
+              <div class="slot-activity"><a href="https://www.ordinoarcalis.com/en/tristaina-solar-viewpoint" target="_blank">Solar Viewpoint</a> & <a href="https://visitandorra.com/en/nature--sports/hiking-route-estanys-de-tristaina/" target="_blank">Tristaina Lakes</a></div>
+              <div class="slot-desc">Take the gondola to the 2,701m sundial peak in Ordino Arcalís, then complete the scenic 2.7-mile glacial lake loop trail.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Shopping Mile & Dinner at <a href="https://bordaraubertdotcom.wordpress.com/" target="_blank">Borda Raubert</a></div>
+              <div class="slot-desc">Duty-free boutique shopping along Vivand avenue, followed by slow-roasted mountain kid goat and Pyrenean cheeses.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 8 -->
-       <div class="day-card" data-category="mallorca">
-         <div class="day-header">
-           <div><span class="day-date-badge">Tue, Sep 22</span><h3 class="day-title">Pyrenees Descent & Flight to Mallorca</h3></div>
-           <span class="day-destination-tag">Transit to Balearics</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 9:30 AM</div>
-             <div class="slot-activity">Drive from Andorra to BCN</div>
-             <div class="slot-desc">Depart Escaldes-Engordany down C-16 to Barcelona Airport Terminal 1 (~2.5–3 hrs) to clear customs and return car by 1:00 PM.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Flight • 3:30 PM – 4:15 PM</div>
-             <div class="slot-activity">Flight BCN ➔ PMI (Palma de Mallorca)</div>
-             <div class="slot-desc">Short hop over the Mediterranean to Palma ($206.89). Taxi (~20 mins, ~$35) to hotel.</div>
-             <span class="badge-confirm">Flight Conf: 7CTF6A</span>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity"><a href="https://tenthotels.com/en/tent-calvia-beach" target="_blank">tent Calvia Beach Hotel</a> & Sunset</div>
-             <div class="slot-desc">Check into hotel in Calvià Beach / Palmanova ($831.00). Stroll along the beach promenade with sea breezes and cocktails.</div>
-             <span class="badge-confirm">Hotel Conf: 26072757727</span>
-           </div>
-         </div>
-       </div>
+        <!-- Day 8 -->
+        <div class="day-card" data-category="mallorca">
+          <div class="day-header">
+            <div><span class="day-date-badge">Tue, Sep 22</span><h3 class="day-title">Pyrenees Descent & Flight to Mallorca</h3></div>
+            <span class="day-destination-tag">Transit to Balearics</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 9:30 AM</div>
+              <div class="slot-activity">Drive from Andorra to BCN</div>
+              <div class="slot-desc">Depart Escaldes-Engordany down C-16 to Barcelona Airport Terminal 1 (~2.5–3 hrs) to clear customs and return car by 1:00 PM.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Flight • 3:30 PM – 4:15 PM</div>
+              <div class="slot-activity">Flight BCN ➔ PMI (Palma de Mallorca)</div>
+              <div class="slot-desc">Short hop over the Mediterranean to Palma ($206.89). Taxi (~20 mins, ~$35) to hotel.</div>
+              <span class="badge-confirm">Flight Conf: 7CTF6A</span>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity"><a href="https://tenthotels.com/en/tent-calvia-beach" target="_blank">tent Calvia Beach Hotel</a> & Sunset</div>
+              <div class="slot-desc">Check into hotel in Calvià Beach / Palmanova ($831.00). Stroll along the beach promenade with sea breezes and cocktails.</div>
+              <span class="badge-confirm">Hotel Conf: 26072757727</span>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 9 -->
-       <div class="day-card" data-category="mallorca">
-         <div class="day-header">
-           <div><span class="day-date-badge">Wed, Sep 23</span><h3 class="day-title">Catamaran Sailing & Snorkeling in Palma Bay</h3></div>
-           <span class="day-destination-tag">Mallorca</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Day • 10:00 AM</div>
-             <div class="slot-activity"><a href="https://www.viator.com/tours/Mallorca/Palma-Bay-Catamaran-Day-Trip/d955-28965P93" target="_blank">Palma Bay Catamaran Cruise</a></div>
-             <div class="slot-desc">5-hour sailing excursion along the southern coves (Cala Vella / Cueva Verde) with swimming, snorkeling, paddleboards, and BBQ lunch (~$110).</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Tapas in Santa Catalina (Palma)</div>
-             <div class="slot-desc">Explore the vibrant culinary quarter of Palma. Tapas at El Camino or artisanal vermouth at La Rosa Vermutería.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 9 -->
+        <div class="day-card" data-category="mallorca">
+          <div class="day-header">
+            <div><span class="day-date-badge">Wed, Sep 23</span><h3 class="day-title">Catamaran Sailing & Snorkeling in Palma Bay</h3></div>
+            <span class="day-destination-tag">Mallorca</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Day • 10:00 AM</div>
+              <div class="slot-activity"><a href="https://www.viator.com/tours/Mallorca/Palma-Bay-Catamaran-Day-Trip/d955-28965P93" target="_blank">Palma Bay Catamaran Cruise</a></div>
+              <div class="slot-desc">5-hour sailing excursion along the southern coves (Cala Vella / Cueva Verde) with swimming, snorkeling, paddleboards, and BBQ lunch (~$110).</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Tapas in Santa Catalina (Palma)</div>
+              <div class="slot-desc">Explore the vibrant culinary quarter of Palma. Tapas at El Camino or artisanal vermouth at La Rosa Vermutería.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 10 -->
-       <div class="day-card" data-category="mallorca">
-         <div class="day-header">
-           <div><span class="day-date-badge">Thu, Sep 24</span><h3 class="day-title">Serra de Tramuntana Scenic Mountain Road Trip</h3></div>
-           <span class="day-destination-tag">Mallorca</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 9:30 AM</div>
-             <div class="slot-activity">Valldemossa & Chopin Monastery</div>
-             <div class="slot-desc">Cobblestone lanes, flower-adorned stone houses, and warm coca de patata pastries at Pastelería Ca'n Molinas.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon</div>
-             <div class="slot-activity">Deià & Sóller Vintage Tram</div>
-             <div class="slot-desc">Cliffside artist hamlet Deià, seaside lunch at Ca's Patró March, and the 1913 wooden tram ride through Sóller's orange valley.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Sunset</div>
-             <div class="slot-activity">Sa Foradada Sea Arch Sunset</div>
-             <div class="slot-desc">Clifftop drinks watching the sun drop behind the natural sea arch peninsula.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 10 -->
+        <div class="day-card" data-category="mallorca">
+          <div class="day-header">
+            <div><span class="day-date-badge">Thu, Sep 24</span><h3 class="day-title">Serra de Tramuntana Scenic Mountain Road Trip</h3></div>
+            <span class="day-destination-tag">Mallorca</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 9:30 AM</div>
+              <div class="slot-activity">Valldemossa & Chopin Monastery</div>
+              <div class="slot-desc">Cobblestone lanes, flower-adorned stone houses, and warm coca de patata pastries at Pastelería Ca'n Molinas.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon</div>
+              <div class="slot-activity">Deià & Sóller Vintage Tram</div>
+              <div class="slot-desc">Cliffside artist hamlet Deià, seaside lunch at Ca's Patró March, and the 1913 wooden tram ride through Sóller's orange valley.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Sunset</div>
+              <div class="slot-activity">Sa Foradada Sea Arch Sunset</div>
+              <div class="slot-desc">Clifftop drinks watching the sun drop behind the natural sea arch peninsula.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 11 -->
-       <div class="day-card" data-category="mallorca">
-         <div class="day-header">
-           <div><span class="day-date-badge">Fri, Sep 25</span><h3 class="day-title">Secluded Calas, Beach Clubs & Palma Cathedral</h3></div>
-           <span class="day-destination-tag">Mallorca</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning</div>
-             <div class="slot-activity"><a href="https://www.zigzagonearth.com/best-calas-mallorca-coves/" target="_blank">Platja de Portals Vells</a> Cove</div>
-             <div class="slot-desc">Quiet turquoise inlet enclosed by pine groves and sea caves (15 mins from hotel), ideal for morning swimming and snorkeling.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon</div>
-             <div class="slot-activity"><a href="https://beachclubgranfolies.com/en/" target="_blank">Beach Club Gran Folies</a></div>
-             <div class="slot-desc">Cliffside saltwater pool, sun loungers, and Mediterranean dining overlooking the blue waters of Cala Llamp.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">La Seu Cathedral & Ca'n Joan de S'Aigo</div>
-             <div class="slot-desc">Tour Palma's Gothic seaside cathedral, followed by traditional powdered sugar ensaïmadas at a cafe founded in 1700.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 11 -->
+        <div class="day-card" data-category="mallorca">
+          <div class="day-header">
+            <div><span class="day-date-badge">Fri, Sep 25</span><h3 class="day-title">Secluded Calas, Beach Clubs & Palma Cathedral</h3></div>
+            <span class="day-destination-tag">Mallorca</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning</div>
+              <div class="slot-activity"><a href="https://www.zigzagonearth.com/best-calas-mallorca-coves/" target="_blank">Platja de Portals Vells</a> Cove</div>
+              <div class="slot-desc">Quiet turquoise inlet enclosed by pine groves and sea caves (15 mins from hotel), ideal for morning swimming and snorkeling.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon</div>
+              <div class="slot-activity"><a href="https://beachclubgranfolies.com/en/" target="_blank">Beach Club Gran Folies</a></div>
+              <div class="slot-desc">Cliffside saltwater pool, sun loungers, and Mediterranean dining overlooking the blue waters of Cala Llamp.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">La Seu Cathedral & Ca'n Joan de S'Aigo</div>
+              <div class="slot-desc">Tour Palma's Gothic seaside cathedral, followed by traditional powdered sugar ensaïmadas at a cafe founded in 1700.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 12 -->
-       <div class="day-card" data-category="riviera">
-         <div class="day-header">
-           <div><span class="day-date-badge">Sat, Sep 26</span><h3 class="day-title">Flight to Nice & Promenade des Anglais</h3></div>
-           <span class="day-destination-tag">French Riviera</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Flight • 2:00 PM – 3:30 PM</div>
-             <div class="slot-activity">Flight PMI ➔ NCE (Nice Côte d'Azur)</div>
-             <div class="slot-desc">Direct flight to the French Riviera ($295.01). Take the scenic airport Tramway Line 2 directly into central Nice / Port. Check into Nice Hotel ($1,397.00).</div>
-             <span class="badge-confirm">Flight Conf: KD2H3M4</span>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Late Afternoon</div>
-             <div class="slot-activity">Promenade des Anglais & Castle Hill</div>
-             <div class="slot-desc">Stroll along the Baie des Anges and take the lift up Colline du Château for waterfall vistas over the curved bay.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Dinner</div>
-             <div class="slot-activity">Niçoise Street Food & Fenocchio Gelato</div>
-             <div class="slot-desc">Wood-fired crispy socca at <a href="https://chez-rene-socca.wsite.top/" target="_blank">Chez René Socca</a>, followed by artisanal gelato in Place Rossetti at <a href="https://www.fenocchio.fr/" target="_blank">Fenocchio</a>.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 12 -->
+        <div class="day-card" data-category="riviera">
+          <div class="day-header">
+            <div><span class="day-date-badge">Sat, Sep 26</span><h3 class="day-title">Flight to Nice & Promenade des Anglais</h3></div>
+            <span class="day-destination-tag">French Riviera</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Flight • 2:00 PM – 3:30 PM</div>
+              <div class="slot-activity">Flight PMI ➔ NCE (Nice Côte d'Azur)</div>
+              <div class="slot-desc">Direct flight to the French Riviera ($295.01). Take taxi (~$35) or Tram Line 2 to Airbnb at 11 Rue Jean-Pierre Papon ($1,397.00).</div>
+              <span class="badge-confirm">Flight Conf: KD2H3M4</span>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Late Afternoon</div>
+              <div class="slot-activity">Promenade des Anglais & Castle Hill</div>
+              <div class="slot-desc">Stroll along the Baie des Anges and take the lift up Colline du Château for waterfall vistas over the curved bay.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Dinner</div>
+              <div class="slot-activity">Niçoise Street Food & Fenocchio Gelato</div>
+              <div class="slot-desc">Wood-fired crispy socca at <a href="https://chez-rene-socca.wsite.top/" target="_blank">Chez René Socca</a>, followed by artisanal gelato in Place Rossetti at <a href="https://www.fenocchio.fr/" target="_blank">Fenocchio</a>.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 13 -->
-       <div class="day-card" data-category="riviera">
-         <div class="day-header">
-           <div><span class="day-date-badge">Sun, Sep 27</span><h3 class="day-title">Saint-Tropez Coastal Boat Cruise Day Trip</h3></div>
-           <span class="day-destination-tag">French Riviera</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 9:00 AM Departure</div>
-             <div class="slot-activity"><a href="https://www.getyourguide.com/nice-l314/nice-saint-tropez-return-transfer-by-boat-t34024/" target="_blank">Coastal Boat to Saint-Tropez</a></div>
-             <div class="slot-desc">Scenic 2.5-hour boat crossing departing Port de Nice past the red volcanic cliffs of the Massif de l'Estérel into the Gulf of Saint-Tropez (~$110).</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Day (11:30 AM – 4:30 PM)</div>
-             <div class="slot-activity">Vieux Port, Citadel & Place des Lices</div>
-             <div class="slot-desc">Stroll past mega-yachts, climb to the 16th-century Citadel for 360° gulf panoramas, and sample authentic Tarte Tropézienne.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening • 7:00 PM</div>
-             <div class="slot-activity">Sunset Return Cruise to Nice</div>
-             <div class="slot-desc">Ferry departs at 4:30 PM, arriving back in Nice Port for a relaxed dinner along Quai Lunel.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 13 -->
+        <div class="day-card" data-category="riviera">
+          <div class="day-header">
+            <div><span class="day-date-badge">Sun, Sep 27</span><h3 class="day-title">Saint-Tropez Coastal Boat Cruise Day Trip</h3></div>
+            <span class="day-destination-tag">French Riviera</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 9:00 AM Departure</div>
+              <div class="slot-activity"><a href="https://www.getyourguide.com/nice-l314/nice-saint-tropez-return-transfer-by-boat-t34024/" target="_blank">Coastal Boat to Saint-Tropez</a></div>
+              <div class="slot-desc">Scenic 2.5-hour boat crossing departing Port de Nice past the red volcanic cliffs of the Massif de l'Estérel into the Gulf of Saint-Tropez (~$110).</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Day (11:30 AM – 4:30 PM)</div>
+              <div class="slot-activity">Vieux Port, Citadel & Place des Lices</div>
+              <div class="slot-desc">Stroll past mega-yachts, climb to the 16th-century Citadel for 360° gulf panoramas, and sample authentic Tarte Tropézienne.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening • 7:00 PM</div>
+              <div class="slot-activity">Sunset Return Cruise to Nice</div>
+              <div class="slot-desc">Ferry departs at 4:30 PM, arriving back in Nice Port for a relaxed dinner along Quai Lunel.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 14 -->
-       <div class="day-card" data-category="riviera">
-         <div class="day-header">
-           <div><span class="day-date-badge">Mon, Sep 28</span><h3 class="day-title">Monaco & Italian Riviera (Ventimiglia) by Coastal Train</h3></div>
-           <span class="day-destination-tag">Monaco & Italy</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 22 min Train</div>
-             <div class="slot-activity">Monaco Le Rocher & Casino Square</div>
-             <div class="slot-desc">Take the cliffside <a href="https://www.sncf-voyageurs.com/en/travel-with-us/in-france/ter/ter-map/" target="_blank">SNCF TER train</a> to Monaco. Watch Changing of the Guard at 11:55 AM at Prince's Palace, then explore Place du Casino and Port Hercule.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon • 25 min Train</div>
-             <div class="slot-activity">Ventimiglia (Italy) & Hanbury Gardens</div>
-             <div class="slot-desc">Cross into the Italian Riviera. Explore Ventimiglia Alta or visit the cliffside <a href="https://giardinihanbury.com/en/" target="_blank">Giardini Botanici Hanbury</a>. Enjoy authentic Ligurian pasta and espresso.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Return Rail to Nice</div>
-             <div class="slot-desc">Frequent direct trains back to Nice-Ville. Dinner in Old Nice.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 14 -->
+        <div class="day-card" data-category="riviera">
+          <div class="day-header">
+            <div><span class="day-date-badge">Mon, Sep 28</span><h3 class="day-title">Monaco & Italian Riviera (Ventimiglia) by Coastal Train</h3></div>
+            <span class="day-destination-tag">Monaco & Italy</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 22 min Train</div>
+              <div class="slot-activity">Monaco Le Rocher & Casino Square</div>
+              <div class="slot-desc">Take the cliffside <a href="https://www.sncf-voyageurs.com/en/travel-with-us/in-france/ter/ter-map/" target="_blank">SNCF TER train</a> to Monaco. Watch Changing of the Guard at 11:55 AM at Prince's Palace, then explore Place du Casino and Port Hercule.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon • 25 min Train</div>
+              <div class="slot-activity">Ventimiglia (Italy) & Hanbury Gardens</div>
+              <div class="slot-desc">Cross into the Italian Riviera. Explore Ventimiglia Alta or visit the cliffside <a href="https://giardinihanbury.com/en/" target="_blank">Giardini Botanici Hanbury</a>. Enjoy authentic Ligurian pasta and espresso.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Return Rail to Nice</div>
+              <div class="slot-desc">Frequent direct trains back to Nice-Ville. Dinner in Old Nice.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 15 -->
-       <div class="day-card" data-category="riviera">
-         <div class="day-header">
-           <div><span class="day-date-badge">Tue, Sep 29</span><h3 class="day-title">Perched Village of Èze & Villa Ephrussi de Rothschild</h3></div>
-           <span class="day-destination-tag">French Riviera</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning</div>
-             <div class="slot-activity"><a href="https://www.seenice.com/sights/houses/le-jardin-d-eze" target="_blank">Jardin Exotique d'Èze</a></div>
-             <div class="slot-desc">Perched 429m above sea level in a medieval fortress village with panoramic sea views, exotic succulents, and Fragonard perfumery.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon</div>
-             <div class="slot-activity"><a href="https://www.villa-ephrussi.com/en" target="_blank">Villa Ephrussi de Rothschild</a></div>
-             <div class="slot-desc">Belle Époque palace on Saint-Jean-Cap-Ferrat with 9 themed gardens and musical fountains, followed by coastal walk to Villefranche-sur-Mer.</div>
-           </div>
-           <div class="slot-block evening">
-             <div class="slot-time">Evening</div>
-             <div class="slot-activity">Farewell Riviera Dinner</div>
-             <div class="slot-desc">Celebratory final dinner in Nice with local seafood, Pissaladière, and Provençal wines.</div>
-           </div>
-         </div>
-       </div>
+        <!-- Day 15 -->
+        <div class="day-card" data-category="riviera">
+          <div class="day-header">
+            <div><span class="day-date-badge">Tue, Sep 29</span><h3 class="day-title">Perched Village of Èze & Villa Ephrussi de Rothschild</h3></div>
+            <span class="day-destination-tag">French Riviera</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning</div>
+              <div class="slot-activity"><a href="https://www.seenice.com/sights/houses/le-jardin-d-eze" target="_blank">Jardin Exotique d'Èze</a></div>
+              <div class="slot-desc">Perched 429m above sea level in a medieval fortress village with panoramic sea views, exotic succulents, and Fragonard perfumery.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon</div>
+              <div class="slot-activity"><a href="https://www.villa-ephrussi.com/en" target="_blank">Villa Ephrussi de Rothschild</a></div>
+              <div class="slot-desc">Belle Époque palace on Saint-Jean-Cap-Ferrat with 9 themed gardens and musical fountains, followed by coastal walk to Villefranche-sur-Mer.</div>
+            </div>
+            <div class="slot-block evening">
+              <div class="slot-time">Evening</div>
+              <div class="slot-activity">Farewell Riviera Dinner</div>
+              <div class="slot-desc">Celebratory final dinner in Nice with local seafood, Pissaladière, and Provençal wines.</div>
+            </div>
+          </div>
+        </div>
 
-       <!-- Day 16 -->
-       <div class="day-card" data-category="riviera">
-         <div class="day-header">
-           <div><span class="day-date-badge">Wed, Sep 30</span><h3 class="day-title">Cours Saleya Market & Return to Washington, D.C.</h3></div>
-           <span class="day-destination-tag">Departure</span>
-         </div>
-         <div class="day-slots">
-           <div class="slot-block">
-             <div class="slot-time">Morning • 9:00 AM</div>
-             <div class="slot-activity">Cours Saleya Flower Market</div>
-             <div class="slot-desc">Final morning walk through the famous outdoor flower and fruit market in Vieux Nice for fresh pastries and coffee.</div>
-           </div>
-           <div class="slot-block afternoon">
-             <div class="slot-time">Afternoon • 1:20 PM Departure</div>
-             <div class="slot-activity">Lufthansa NCE ➔ MUC ➔ IAD</div>
-             <div class="slot-desc">Tram Line 2 to NCE Terminal 2. LH 2273 to Munich (1:20 PM – 2:45 PM), connecting to LH 414 to Dulles (4:20 PM – 7:25 PM).</div>
-             <span class="badge-confirm">Lufthansa Conf: BIAQTC</span>
-           </div>
-         </div>
-       </div>
-     </div>
-   </section>
+        <!-- Day 16 -->
+        <div class="day-card" data-category="riviera">
+          <div class="day-header">
+            <div><span class="day-date-badge">Wed, Sep 30</span><h3 class="day-title">Cours Saleya Market & Return to Washington, D.C.</h3></div>
+            <span class="day-destination-tag">Departure</span>
+          </div>
+          <div class="day-slots">
+            <div class="slot-block">
+              <div class="slot-time">Morning • 9:00 AM</div>
+              <div class="slot-activity">Cours Saleya Flower Market</div>
+              <div class="slot-desc">Final morning walk through the famous outdoor flower and fruit market in Vieux Nice for fresh pastries and coffee.</div>
+            </div>
+            <div class="slot-block afternoon">
+              <div class="slot-time">Afternoon • 1:20 PM Departure</div>
+              <div class="slot-activity">Lufthansa NCE ➔ MUC ➔ IAD</div>
+              <div class="slot-desc">Tram Line 2 to NCE Terminal 2. LH 2273 to Munich (1:20 PM – 2:45 PM), connecting to LH 414 to Dulles (4:20 PM – 7:25 PM). Return seats selected ($93.00).</div>
+              <span class="badge-confirm">Lufthansa Conf: BIAQTC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-   <!-- SECTION 2: LOGISTICS & CONFIRMATION HUB -->
-   <section id="logistics" style="margin-top: 4rem;">
-     <div class="section-header">
-       <div>
-         <h2 class="section-title">Logistics & Confirmation Hub</h2>
-         <p class="section-desc">Quick reference for flights, rental car, hotels, and key reservations.</p>
-       </div>
-     </div>
+    <!-- SECTION 2: LOGISTICS & CONFIRMATION HUB -->
+    <section id="logistics" style="margin-top: 4rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Logistics & Confirmation Hub</h2>
+          <p class="section-desc">Quick reference for flights, rental car, accommodations, policy numbers, and key reservations.</p>
+        </div>
+      </div>
 
-     <div class="grid-2">
-       <div class="logistics-card">
-         <div class="card-type-icon">✈️</div>
-         <h3 class="logistics-title">Flight Schedule</h3>
-         <div class="data-row"><span class="data-label">Sep 15: IAD ➔ BCN (UA 992)</span><span class="data-val"><span class="data-code">JRNCF3</span></span></div>
-         <div class="data-row"><span class="data-label">Sep 22: BCN ➔ PMI (3:30 PM)</span><span class="data-val"><span class="data-code">7CTF6A</span> ($206.89)</span></div>
-         <div class="data-row"><span class="data-label">Sep 26: PMI ➔ NCE (2:00 PM)</span><span class="data-val"><span class="data-code">KD2H3M4</span> ($295.01)</span></div>
-         <div class="data-row"><span class="data-label">Sep 30: NCE ➔ MUC ➔ IAD (LH)</span><span class="data-val"><span class="data-code">BIAQTC</span></span></div>
-       </div>
+      <div class="grid-2">
+        <div class="logistics-card">
+          <div class="card-type-icon">✈️</div>
+          <h3 class="logistics-title">Flight Schedule</h3>
+          <div class="data-row"><span class="data-label">Sep 15: IAD ➔ BCN (UA 992)</span><span class="data-val"><span class="data-code">JRNCF3</span></span></div>
+          <div class="data-row"><span class="data-label">Sep 22: BCN ➔ PMI (3:30 PM)</span><span class="data-val"><span class="data-code">7CTF6A</span> ($206.89)</span></div>
+          <div class="data-row"><span class="data-label">Sep 26: PMI ➔ NCE (2:00 PM)</span><span class="data-val"><span class="data-code">KD2H3M4</span> ($295.01)</span></div>
+          <div class="data-row"><span class="data-label">Sep 30: NCE ➔ MUC ➔ IAD (LH)</span><span class="data-val"><span class="data-code">BIAQTC</span> (Seats $93)</span></div>
+        </div>
 
-       <div class="logistics-card">
-         <div class="card-type-icon">🏨</div>
-         <h3 class="logistics-title">Accommodations</h3>
-         <div class="data-row"><span class="data-label">Sep 16–20: Barcelona</span><span class="data-val"><a href="https://majestichotelgroup.com/en/barcelona/hotel-majestic" target="_blank">Majestic Hotel & Spa</a> (Work)</span></div>
-         <div class="data-row"><span class="data-label">Sep 20–22: Andorra</span><span class="data-val"><a href="https://www.hotel-metropolis.com/en" target="_blank">Hotel Metropolis</a> <span class="data-code">9094167545949</span> ($193.56)</span></div>
-         <div class="data-row"><span class="data-label">Sep 22–26: Mallorca</span><span class="data-val"><a href="https://tenthotels.com/en/tent-calvia-beach" target="_blank">tent Calvia Beach</a> <span class="data-code">26072757727</span> ($831.00)</span></div>
-         <div class="data-row"><span class="data-label">Sep 26–30: French Riviera</span><span class="data-val">Nice Central Base Hotel ($1,397.00)</span></div>
-       </div>
+        <div class="logistics-card">
+          <div class="card-type-icon">🏨</div>
+          <h3 class="logistics-title">Accommodations</h3>
+          <div class="data-row"><span class="data-label">Sep 16–20: Barcelona</span><span class="data-val"><a href="https://majestichotelgroup.com/en/barcelona/hotel-majestic" target="_blank">Majestic Hotel & Spa</a> (Work)</span></div>
+          <div class="data-row"><span class="data-label">Sep 20–22: Andorra</span><span class="data-val"><a href="https://www.hotel-metropolis.com/en" target="_blank">Hotel Metropolis</a> <span class="data-code">9094167545949</span> ($203)</span></div>
+          <div class="data-row"><span class="data-label">Sep 22–26: Mallorca</span><span class="data-val"><a href="https://tenthotels.com/en/tent-calvia-beach" target="_blank">tent Calvia Beach</a> <span class="data-code">26072757727</span> ($831)</span></div>
+          <div class="data-row"><span class="data-label">Sep 26–30: French Riviera</span><span class="data-val">Airbnb: 11 Rue Jean-Pierre Papon, Nice ($1,397)</span></div>
+        </div>
 
-       <div class="logistics-card">
-         <div class="card-type-icon">🚗</div>
-         <h3 class="logistics-title">Rental Car (Pyrenees / Andorra)</h3>
-         <div class="data-row"><span class="data-label">Company & Location</span><span class="data-val">Europcar • BCN Airport T1</span></div>
-         <div class="data-row"><span class="data-label">Pick-up / Drop-off</span><span class="data-val">Sun, Sep 20 ➔ Tue, Sep 22</span></div>
-         <div class="data-row"><span class="data-label">Confirmation Code</span><span class="data-val"><span class="data-code">1205215153</span> ($178.46)</span></div>
-         <div class="data-row"><span class="data-label">Driving Notes</span><span class="data-val">C-16 highway via Túnel del Cadí</span></div>
-       </div>
+        <div class="logistics-card">
+          <div class="card-type-icon">🚗</div>
+          <h3 class="logistics-title">Rental Car (Pyrenees / Andorra)</h3>
+          <div class="data-row"><span class="data-label">Company & Location</span><span class="data-val">Europcar • BCN Airport T1</span></div>
+          <div class="data-row"><span class="data-label">Pick-up / Drop-off</span><span class="data-val">Sun, Sep 20 ➔ Tue, Sep 22</span></div>
+          <div class="data-row"><span class="data-label">Confirmation Code</span><span class="data-val"><span class="data-code">1205215153</span> ($178.46)</span></div>
+          <div class="data-row"><span class="data-label">Driving Notes</span><span class="data-val">C-16 highway via Túnel del Cadí</span></div>
+        </div>
 
-       <div class="logistics-card">
-         <div class="card-type-icon">📋</div>
-         <h3 class="logistics-title">Pre-Trip Logistics</h3>
-         <div class="data-row"><span class="data-label">IAD Dulles Parking</span><span class="data-val">Reserved ($225.00)</span></div>
-         <div class="data-row"><span class="data-label">International Driving Permit</span><span class="data-val">AAA Scheduled Sep 4 ($20.00)</span></div>
-         <div class="data-row"><span class="data-label">Saint-Tropez Boat</span><span class="data-val">Port de Nice Trans Côte d'Azur (~$110)</span></div>
-         <div class="data-row"><span class="data-label">Riviera Rail Transit</span><span class="data-val">SNCF TER Nice ➔ Monaco ➔ Italy</span></div>
-       </div>
-     </div>
-   </section>
+        <div class="logistics-card">
+          <div class="card-type-icon">📋</div>
+          <h3 class="logistics-title">Insurance & Pre-Trip Logistics</h3>
+          <div class="data-row"><span class="data-label">Travel Guard Insurance</span><span class="data-val"><span class="data-code">992147284</span></span></div>
+          <div class="data-row"><span class="data-label">IAD Dulles Parking</span><span class="data-val">Reserved ($240.00)</span></div>
+          <div class="data-row"><span class="data-label">International Driving Permit</span><span class="data-val">AAA Scheduled Sep 4 ($20.00)</span></div>
+          <div class="data-row"><span class="data-label">Saint-Tropez Boat</span><span class="data-val">Port de Nice Trans Côte d'Azur (~$110)</span></div>
+        </div>
+      </div>
+    </section>
 
-   <!-- SECTION 3: BUDGET & SPEND TRACKER -->
-   <section id="budget" style="margin-top: 4rem;">
-     <div class="section-header">
-       <div>
-         <h2 class="section-title">Budget & Spend Tracker</h2>
-         <p class="section-desc">Summary of confirmed bookings, lodging costs, flights, and estimated activity expenses.</p>
-       </div>
-     </div>
+    <!-- SECTION 3: BUDGET & SPEND TRACKER -->
+    <section id="budget" style="margin-top: 4rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Budget & Spend Tracker</h2>
+          <p class="section-desc">Updated summary of confirmed bookings, lodging costs, flights, seat selections, and estimated activity expenses.</p>
+        </div>
+      </div>
 
-     <div class="budget-kpi-grid">
-       <div class="kpi-card">
-         <div class="kpi-label">Total Estimated Budget</div>
-         <div class="kpi-amount">$3,703.92</div>
-         <div class="kpi-sub">Total major logistics, lodging & planned tours</div>
-       </div>
-       <div class="kpi-card booked">
-         <div class="kpi-label">Booked & Confirmed</div>
-         <div class="kpi-amount">$3,326.92</div>
-         <div class="kpi-sub">89.8% of total committed bookings</div>
-       </div>
-       <div class="kpi-card pending">
-         <div class="kpi-label">Pending / To Book</div>
-         <div class="kpi-amount">$377.00</div>
-         <div class="kpi-sub">Boats, permits & local transit estimates</div>
-       </div>
-     </div>
+      <div class="budget-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Estimated Budget</div>
+          <div class="kpi-amount">$3,821.36</div>
+          <div class="kpi-sub">Total major logistics, lodging & planned tours</div>
+        </div>
+        <div class="kpi-card booked">
+          <div class="kpi-label">Booked & Confirmed</div>
+          <div class="kpi-amount">$3,444.36</div>
+          <div class="kpi-sub">90.1% of total committed bookings</div>
+        </div>
+        <div class="kpi-card pending">
+          <div class="kpi-label">Pending / To Book</div>
+          <div class="kpi-amount">$377.00</div>
+          <div class="kpi-sub">Boats, permits & local transit estimates</div>
+        </div>
+      </div>
 
-     <div class="budget-breakdown-bar">
-       <div style="display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600;">
-         <span>Category Spend Distribution</span>
-         <span>$3,703.92 Total</span>
-       </div>
-       <div class="bar-segments">
-         <div class="bar-seg seg-lodging" style="width: 65.4%;" title="Lodging: $2,421.56 (65.4%)"></div>
-         <div class="bar-seg seg-transport" style="width: 14.6%;" title="Ground Transport & Parking: $540.46 (14.6%)"></div>
-         <div class="bar-seg seg-flights" style="width: 13.5%;" title="Flights: $501.90 (13.5%)"></div>
-         <div class="bar-seg seg-activities" style="width: 6.5%;" title="Excursions & Permits: $240.00 (6.5%)"></div>
-       </div>
-       <div class="bar-legend">
-         <div class="legend-item"><div class="legend-dot" style="background-color: var(--azure);"></div> Lodging: $2,421.56 (65.4%)</div>
-         <div class="legend-item"><div class="legend-dot" style="background-color: var(--olive);"></div> Ground Transport & Parking: $540.46 (14.6%)</div>
-         <div class="legend-item"><div class="legend-dot" style="background-color: var(--terracotta);"></div> Intra-Europe Flights: $501.90 (13.5%)</div>
-         <div class="legend-item"><div class="legend-dot" style="background-color: var(--gold);"></div> Excursions & Permits: $240.00 (6.5%)</div>
-       </div>
-     </div>
+      <div class="budget-breakdown-bar">
+        <div style="display: flex; justify-content: space-between; font-size: 0.92rem; font-weight: 600;">
+          <span>Category Spend Distribution</span>
+          <span>$3,821.36 Total</span>
+        </div>
+        <div class="bar-segments">
+          <div class="bar-seg seg-lodging" style="width: 63.6%;" title="Lodging: $2,431.00 (63.6%)"></div>
+          <div class="bar-seg seg-flights" style="width: 15.6%;" title="Flights & Seats: $594.90 (15.6%)"></div>
+          <div class="bar-seg seg-transport" style="width: 14.5%;" title="Ground Transport & Parking: $555.46 (14.5%)"></div>
+          <div class="bar-seg seg-activities" style="width: 6.3%;" title="Excursions & Permits: $240.00 (6.3%)"></div>
+        </div>
+        <div class="bar-legend">
+          <div class="legend-item"><div class="legend-dot" style="background-color: var(--azure);"></div> Lodging: $2,431.00 (63.6%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background-color: var(--terracotta);"></div> Intra-Europe Flights & Seats: $594.90 (15.6%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background-color: var(--olive);"></div> Ground Transport & Parking: $555.46 (14.5%)</div>
+          <div class="legend-item"><div class="legend-dot" style="background-color: var(--gold);"></div> Excursions & Permits: $240.00 (6.3%)</div>
+        </div>
+      </div>
 
-     <div class="table-wrapper">
-       <table class="budget-table">
-         <thead>
-           <tr>
-             <th>Expense Item</th>
-             <th>Category</th>
-             <th>Destination / Provider</th>
-             <th>Status & Reference</th>
-             <th style="text-align: right;">Amount</th>
-           </tr>
-         </thead>
-         <tbody>
-           <tr>
-             <td><strong>IAD Terminal Parking</strong></td>
-             <td>Transport</td>
-             <td>Washington Dulles Airport</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span></td>
-             <td style="text-align: right; font-weight: 600;">$225.00</td>
-           </tr>
-           <tr>
-             <td><strong>Pyrenees Rental Car</strong></td>
-             <td>Transport</td>
-             <td>Europcar • BCN Airport T1</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">1205215153</span></td>
-             <td style="text-align: right; font-weight: 600;">$178.46</td>
-           </tr>
-           <tr>
-             <td><strong>Hotel Metropolis (2 nights)</strong></td>
-             <td>Lodging</td>
-             <td>Andorra (Escaldes-Engordany)</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">9094167545949</span></td>
-             <td style="text-align: right; font-weight: 600;">$193.56</td>
-           </tr>
-           <tr>
-             <td><strong>Flight: Barcelona ➔ Palma</strong></td>
-             <td>Flights</td>
-             <td>BCN to PMI (Depart 3:30 PM)</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">7CTF6A</span></td>
-             <td style="text-align: right; font-weight: 600;">$206.89</td>
-           </tr>
-           <tr>
-             <td><strong>tent Calvia Beach Hotel (4 nights)</strong></td>
-             <td>Lodging</td>
-             <td>Mallorca (Calvià Beach)</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">26072757727</span></td>
-             <td style="text-align: right; font-weight: 600;">$831.00</td>
-           </tr>
-           <tr>
-             <td><strong>Flight: Palma ➔ Nice</strong></td>
-             <td>Flights</td>
-             <td>PMI to NCE (Depart 2:00 PM)</td>
-             <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">KD2H3M4</span></td>
-             <td style="text-align: right; font-weight: 600;">$295.01</td>
-           </tr>
-           <tr>
-             <td><strong>French Riviera Hotel (4 nights)</strong></td>
-             <td>Lodging</td>
-             <td>Nice, France</td>
-             <td><span class="status-badge status-confirmed">Confirmed / Reserved</span></td>
-             <td style="text-align: right; font-weight: 600;">$1,397.00</td>
-           </tr>
-           <tr>
-             <td><strong>International Driving Permit (AAA)</strong></td>
-             <td>Permits</td>
-             <td>AAA Scheduled Sep 4</td>
-             <td><span class="status-badge status-pending">To Complete</span></td>
-             <td style="text-align: right; font-weight: 600;">$20.00</td>
-           </tr>
-           <tr>
-             <td><strong>Palma Bay Catamaran Excursion</strong></td>
-             <td>Activities</td>
-             <td>Palma de Mallorca</td>
-             <td><span class="status-badge status-pending">To Book</span> (~$67–$110/pp)</td>
-             <td style="text-align: right; font-weight: 600;">$110.00</td>
-           </tr>
-           <tr>
-             <td><strong>Saint-Tropez Coastal Boat Transfer</strong></td>
-             <td>Activities</td>
-             <td>Port de Nice Trans Côte d'Azur</td>
-             <td><span class="status-badge status-pending">To Book</span> (~$110 est.)</td>
-             <td style="text-align: right; font-weight: 600;">$110.00</td>
-           </tr>
-           <tr>
-             <td><strong>Estimated Taxis & Regional Transit</strong></td>
-             <td>Transport</td>
-             <td>Mallorca & Nice Airport Transfers</td>
-             <td><span class="status-badge status-pending">Estimated</span></td>
-             <td style="text-align: right; font-weight: 600;">$105.00</td>
-           </tr>
-           <tr>
-             <td><strong>Highway Tolls (Túnel del Cadí RT)</strong></td>
-             <td>Transport</td>
-             <td>Catalonia / Pyrenees</td>
-             <td><span class="status-badge status-pending">Estimated</span> (€29.00)</td>
-             <td style="text-align: right; font-weight: 600;">$32.00</td>
-           </tr>
-         </tbody>
-       </table>
-     </div>
-   </section>
+      <div class="table-wrapper">
+        <table class="budget-table">
+          <thead>
+            <tr>
+              <th>Expense Item</th>
+              <th>Category</th>
+              <th>Destination / Provider</th>
+              <th>Status & Reference</th>
+              <th style="text-align: right;">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IAD Terminal Parking</strong></td>
+              <td>Transport</td>
+              <td>Washington Dulles Airport</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span></td>
+              <td style="text-align: right; font-weight: 600;">$240.00</td>
+            </tr>
+            <tr>
+              <td><strong>Pyrenees Rental Car</strong></td>
+              <td>Transport</td>
+              <td>Europcar • BCN Airport T1</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">1205215153</span></td>
+              <td style="text-align: right; font-weight: 600;">$178.46</td>
+            </tr>
+            <tr>
+              <td><strong>Hotel Metropolis (2 nights)</strong></td>
+              <td>Lodging</td>
+              <td>Andorra (Escaldes-Engordany)</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">9094167545949</span></td>
+              <td style="text-align: right; font-weight: 600;">$203.00</td>
+            </tr>
+            <tr>
+              <td><strong>Flight: Barcelona ➔ Palma</strong></td>
+              <td>Flights</td>
+              <td>BCN to PMI (Depart 3:30 PM)</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">7CTF6A</span></td>
+              <td style="text-align: right; font-weight: 600;">$206.89</td>
+            </tr>
+            <tr>
+              <td><strong>tent Calvia Beach Hotel (4 nights)</strong></td>
+              <td>Lodging</td>
+              <td>Mallorca (Calvià Beach)</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">26072757727</span></td>
+              <td style="text-align: right; font-weight: 600;">$831.00</td>
+            </tr>
+            <tr>
+              <td><strong>Flight: Palma ➔ Nice</strong></td>
+              <td>Flights</td>
+              <td>PMI to NCE (Depart 2:00 PM)</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">KD2H3M4</span></td>
+              <td style="text-align: right; font-weight: 600;">$295.01</td>
+            </tr>
+            <tr>
+              <td><strong>Nice Airbnb: 11 Rue Jean-Pierre Papon (4 nights)</strong></td>
+              <td>Lodging</td>
+              <td>Nice, France</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span> <span class="data-code">Airbnb</span></td>
+              <td style="text-align: right; font-weight: 600;">$1,397.00</td>
+            </tr>
+            <tr>
+              <td><strong>Return Flight Airline Seats</strong></td>
+              <td>Flights</td>
+              <td>Lufthansa NCE ➔ MUC ➔ IAD</td>
+              <td><span class="status-badge status-confirmed">Confirmed</span></td>
+              <td style="text-align: right; font-weight: 600;">$93.00</td>
+            </tr>
+            <tr>
+              <td><strong>International Driving Permit (AAA)</strong></td>
+              <td>Permits</td>
+              <td>AAA Scheduled Sep 4 (Brian)</td>
+              <td><span class="status-badge status-pending">To Complete</span></td>
+              <td style="text-align: right; font-weight: 600;">$20.00</td>
+            </tr>
+            <tr>
+              <td><strong>Palma Bay Catamaran Excursion</strong></td>
+              <td>Activities</td>
+              <td>Palma de Mallorca</td>
+              <td><span class="status-badge status-pending">To Book</span> (~$67–$110/pp)</td>
+              <td style="text-align: right; font-weight: 600;">$110.00</td>
+            </tr>
+            <tr>
+              <td><strong>Saint-Tropez Coastal Boat Transfer</strong></td>
+              <td>Activities</td>
+              <td>Port de Nice Trans Côte d'Azur</td>
+              <td><span class="status-badge status-pending">To Book</span> (~$110 est.)</td>
+              <td style="text-align: right; font-weight: 600;">$110.00</td>
+            </tr>
+            <tr>
+              <td><strong>Estimated Taxis & Regional Transit</strong></td>
+              <td>Transport</td>
+              <td>Mallorca & Nice Airport Transfers</td>
+              <td><span class="status-badge status-pending">Estimated</span></td>
+              <td style="text-align: right; font-weight: 600;">$105.00</td>
+            </tr>
+            <tr>
+              <td><strong>Highway Tolls (Túnel del Cadí RT)</strong></td>
+              <td>Transport</td>
+              <td>Catalonia / Pyrenees</td>
+              <td><span class="status-badge status-pending">Estimated</span> (€29.00)</td>
+              <td style="text-align: right; font-weight: 600;">$32.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-   <!-- SECTION 4: INTERACTIVE PACKING & PREP CHECKLIST -->
-   <section id="packing" style="margin-top: 4rem;">
-     <div class="section-header">
-       <div>
-         <h2 class="section-title">Interactive Packing & Prep Checklist</h2>
-         <p class="section-desc">Tap any item to check it off. Your progress is saved automatically on your phone/browser.</p>
-       </div>
-     </div>
+    <!-- SECTION 4: INTERACTIVE PACKING & PREP CHECKLIST -->
+    <section id="packing" style="margin-top: 4rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Interactive Packing & Prep Checklist</h2>
+          <p class="section-desc">Tap any item to check it off. Your progress is saved automatically on your phone/browser.</p>
+        </div>
+      </div>
 
-     <div class="checklist-wrapper">
-       <div class="progress-container">
-         <div class="progress-info">
-           <span>Packing Progress</span>
-           <span id="progress-text">0% Packed</span>
-         </div>
-         <div class="progress-bar-bg">
-           <div class="progress-bar-fill" id="progress-bar"></div>
-         </div>
-       </div>
+      <div class="checklist-wrapper">
+        <div class="progress-container">
+          <div class="progress-info">
+            <span>Packing Progress</span>
+            <span id="progress-text">0% Packed</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progress-bar"></div>
+          </div>
+        </div>
 
-       <div class="checklist-controls">
-         <button class="btn-action" onclick="checkAll(true)">✓ Check All</button>
-         <button class="btn-action" onclick="checkAll(false)">↺ Reset Checklist</button>
-       </div>
+        <div class="checklist-controls">
+          <button class="btn-action" onclick="checkAll(true)">✓ Check All</button>
+          <button class="btn-action" onclick="checkAll(false)">↺ Reset Checklist</button>
+        </div>
 
-       <div class="checklist-grid">
-         <div>
-           <h4 class="category-title">📄 Documents & Essentials</h4>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc1"><span>Passports (valid 6+ months)</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc2"><span>Printed & Digital Passport Copies</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc3"><span>International Driving Permits (AAA)</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc4"><span>Auto Insurance Proof & Credit Card letter</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc5"><span>Euros cash for small cafes/markets</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc6"><span>Printed flight & hotel reservation codes</span></label>
-         </div>
+        <div class="checklist-grid">
+          <div>
+            <h4 class="category-title">📄 Documents & Essentials</h4>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc1"><span>Passports (valid 6+ months)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc2"><span>Printed & Digital Passport Copies</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc3"><span>International Driving Permits (AAA — B needs his; C has hers)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc4"><span>Travel Guard Insurance Policy (992147284)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc5"><span>Auto Insurance Proof & Credit Card letter</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc6"><span>Euros cash (Need to order from bank)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="doc7"><span>Printed flight, hotel & Airbnb reservation codes</span></label>
+          </div>
 
-         <div>
-           <h4 class="category-title">🔌 Electronics & Gear</h4>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el1"><span>European Wall Adapters (Type C & F)</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el2"><span>Extension cord / multi-USB power brick</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el3"><span>GoPro, batteries, mount & float buoy</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el4"><span>AirTags / Tiles in every checked luggage</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el5"><span>Portable power bank for day trips</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el6"><span>Compact binoculars for viewpoints</span></label>
-         </div>
+          <div>
+            <h4 class="category-title">🔌 Electronics & Gear</h4>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el1"><span>European Wall Adapters (Type C & F)</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el2"><span>Extension cord / multi-USB power brick</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el3"><span>GoPro, batteries, mount & float buoy</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el4"><span>AirTags / Tiles in every checked luggage</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el5"><span>Portable power bank for day trips</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="el6"><span>Compact binoculars for viewpoints</span></label>
+          </div>
 
-         <div>
-           <h4 class="category-title">👕 Clothing & Beachwear</h4>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl1"><span>3 Sun shirts (UPF) per person</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl2"><span>Swimwear & lightweight beach towel</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl3"><span>Tevas / water shoes for rocky coves</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl4"><span>Sun hats & sunglasses</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl5"><span>Barcelona Gala & Awards Night attire</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl6"><span>Light jacket / layer for Pyrenees breeze</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl7"><span>Fanny pack / anti-theft day bag</span></label>
-         </div>
+          <div>
+            <h4 class="category-title">👕 Clothing & Beachwear</h4>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl1"><span>3 Sun shirts (UPF) per person</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl2"><span>Swimwear & lightweight beach towel</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl3"><span>Tevas / water shoes for rocky coves</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl4"><span>Sun hats & sunglasses</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl5"><span>Barcelona Gala & Awards Night attire</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl6"><span>Light jacket / layer for Pyrenees breeze</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="cl7"><span>Fanny pack / anti-theft day bag</span></label>
+          </div>
 
-         <div>
-           <h4 class="category-title">🧴 Health & Toiletries</h4>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht1"><span>High-SPF reef-safe sunblock</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht2"><span>Prescription meds & refills</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht3"><span>Brian's ear drops</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht4"><span>Pepto, charcoal pills, first aid kit</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht5"><span>Contacts & travel solution</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht6"><span>Liquid laundry detergent packets</span></label>
-           <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht7"><span>Reusable water bottles & metal straws</span></label>
-         </div>
-       </div>
-     </div>
-   </section>
+          <div>
+            <h4 class="category-title">🧴 Health & Toiletries</h4>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht1"><span>High-SPF reef-safe sunblock</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht2"><span>Prescription meds & refills</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht3"><span>Brian's ear drops</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht4"><span>Pepto, charcoal pills, first aid kit</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht5"><span>Contacts & travel solution</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht6"><span>Liquid laundry detergent packets</span></label>
+            <label class="check-item"><input type="checkbox" onchange="updateProgress()" data-id="ht7"><span>Reusable water bottles & metal straws</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
 
-   <!-- SECTION 5: QUICK REFERENCE & EMERGENCY CARDS -->
-   <section id="reference" style="margin-top: 4rem;">
-     <div class="section-header">
-       <div>
-         <h2 class="section-title">Quick Reference & Emergency Info</h2>
-         <p class="section-desc">Key contacts, border rules, and essential traveler tips.</p>
-       </div>
-     </div>
+    <!-- SECTION 5: QUICK REFERENCE & EMERGENCY CARDS -->
+    <section id="reference" style="margin-top: 4rem;">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Quick Reference & Emergency Info</h2>
+          <p class="section-desc">Key contacts, policy numbers, border rules, and essential traveler tips.</p>
+        </div>
+      </div>
 
-     <div class="emergency-grid">
-       <div class="alert-card">
-         <h4>🚨 Emergency Numbers</h4>
-         <p><strong>112</strong> is the universal emergency number for Police, Fire, and Ambulance across Spain, France, and Monaco.</p>
-         <ul>
-           <li><strong>Andorra Police:</strong> 110</li>
-           <li><strong>Andorra Ambulance / Medical:</strong> 116</li>
-           <li><strong>US Embassy Madrid / Consulate BCN:</strong> +34 93 280 2227</li>
-           <li><strong>US Consulate Marseille (Riviera):</strong> +33 1 43 12 22 22</li>
-         </ul>
-       </div>
+      <div class="emergency-grid">
+        <div class="alert-card policy">
+          <h4>🛡️ Travel Insurance</h4>
+          <p><strong>Travel Guard Policy Number:</strong> <span class="data-code">992147284</span></p>
+          <p style="margin-top: 0.35rem;">Covers trip cancellation, medical emergency, delayed baggage, and travel assistance.</p>
+        </div>
 
-       <div class="alert-card warning">
-         <h4>⚠️ Andorra Roaming Notice</h4>
-         <p><strong>Andorra is NOT in the EU.</strong> Standard EU "Roam Like at Home" does not apply. High per-MB data roaming fees can trigger automatically.</p>
-         <ul>
-           <li>Turn off cellular data roaming before crossing the Spanish border.</li>
-           <li>Use hotel / restaurant Wi-Fi or an eSIM (Airalo/Holafly).</li>
-           <li>Download offline Google Maps for Andorra and Catalonia in advance.</li>
-         </ul>
-       </div>
+        <div class="alert-card">
+          <h4>🚨 Emergency Numbers</h4>
+          <p><strong>112</strong> is the universal emergency number for Police, Fire, and Ambulance across Spain, France, and Monaco.</p>
+          <ul>
+            <li><strong>Andorra Police:</strong> 110 | <strong>Medical:</strong> 116</li>
+            <li><strong>US Consulate Barcelona:</strong> +34 93 280 2227</li>
+            <li><strong>US Consulate Marseille (Riviera):</strong> +33 1 43 12 22 22</li>
+          </ul>
+        </div>
 
-       <div class="alert-card">
-         <h4>🛃 Andorra Duty-Free Limits</h4>
-         <p>Random customs checks happen at the Spanish border (La Farga de Moles). Maximum allowances per adult:</p>
-         <ul>
-           <li><strong>Commercial Goods:</strong> Up to €900 per adult.</li>
-           <li><strong>Alcohol:</strong> 1.5L spirits (>22% ABV) OR 3L under 22% ABV, PLUS 5L still wine.</li>
-           <li><strong>Tobacco:</strong> 300 cigarettes (1.5 cartons) per adult.</li>
-         </ul>
-       </div>
+        <div class="alert-card warning">
+          <h4>⚠️ Andorra Roaming Notice</h4>
+          <p><strong>Andorra is NOT in the EU.</strong> Standard EU "Roam Like at Home" does not apply. High per-MB data roaming fees can trigger automatically.</p>
+          <ul>
+            <li>Turn off cellular data roaming before crossing the Spanish border.</li>
+            <li>Use hotel / restaurant Wi-Fi or an eSIM (Airalo/Holafly).</li>
+            <li>Download offline Google Maps for Andorra and Catalonia in advance.</li>
+          </ul>
+        </div>
 
-       <div class="alert-card success">
-         <h4>💡 Practical Travel Basics</h4>
-         <ul>
-           <li><strong>Time Zone:</strong> Central European Summer Time (CEST / UTC+2) — 6 hours ahead of Maryland (EDT).</li>
-           <li><strong>Currency:</strong> Euro (€). Contactless cards are universally accepted everywhere.</li>
-           <li><strong>Power:</strong> Standard European Type C & F round 2-pin plugs (230V, 50Hz).</li>
-           <li><strong>Water:</strong> Tap water is safe to drink in Spain, Andorra, and France.</li>
-         </ul>
-       </div>
-     </div>
-   </section>
- </main>
+        <div class="alert-card">
+          <h4>🛃 Andorra Duty-Free Limits</h4>
+          <p>Random customs checks happen at the Spanish border (La Farga de Moles). Maximum allowances per adult:</p>
+          <ul>
+            <li><strong>Commercial Goods:</strong> Up to €900 per adult.</li>
+            <li><strong>Alcohol:</strong> 1.5L spirits (>22% ABV) OR 3L under 22% ABV, PLUS 5L still wine.</li>
+            <li><strong>Tobacco:</strong> 300 cigarettes (1.5 cartons 22% ABV, PLUS 5L still wine.</li>
+            <li><strong>Tobacco:</strong> 300 cigarettes (1.5 cartons) per adult.</li>
+          </ul>
+        </div>
 
- <footer>
-   <p>Western Europe Journey • September 15–30, 2026 • Curated for Brian & Cynthia</p>
- </footer>
+        <div class="alert-card success">
+          <h4>💡 Practical Travel Basics</h4>
+          <ul>
+            <li><strong>Time Zone:</strong> Central European Summer Time (CEST / UTC+2) — 6 hours ahead of Maryland (EDT).</li>
+            <li><strong>Currency:</strong> Euro (€). Contactless cards are universally accepted everywhere.</li>
+            <li><strong>Power:</strong> Standard European Type C & F round 2-pin plugs (230V, 50Hz).</li>
+            <li><strong>Water:</strong> Tap water is safe to drink in Spain, Andorra, and France.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
- <script>
-   function filterTimeline(category, btn) {
-     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-     btn.classList.add('active');
+  <footer>
+    <p>Western Europe Journey • September 15–30, 2026 • Curated for Brian & Cynthia</p>
+  </footer>
 
-     const cards = document.querySelectorAll('.day-card');
-     cards.forEach(card => {
-       if (category === 'all' || card.dataset.category === category) {
-         card.style.display = 'block';
-       } else {
-         card.style.display = 'none';
-       }
-     });
-   }
+  <script>
+    function filterTimeline(category, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-   const STORAGE_KEY = 'europe2026_packing_list';
+      const cards = document.querySelectorAll('.day-card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
 
-   function initChecklist() {
-     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-     const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
-     checkboxes.forEach(cb => {
-       const id = cb.dataset.id;
-       if (saved[id]) {
-         cb.checked = true;
-         cb.closest('.check-item').classList.add('checked');
-       }
-       cb.addEventListener('change', function() {
-         if (this.checked) {
-           this.closest('.check-item').classList.add('checked');
-         } else {
-           this.closest('.check-item').classList.remove('checked');
-         }
-         saveState();
-         updateProgress();
-       });
-     });
-     updateProgress();
-   }
+    const STORAGE_KEY = 'europe2026_packing_list';
 
-   function saveState() {
-     const state = {};
-     document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
-       state[cb.dataset.id] = cb.checked;
-     });
-     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-   }
+    function initChecklist() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+      checkboxes.forEach(cb => {
+        const id = cb.dataset.id;
+        if (saved[id]) {
+          cb.checked = true;
+          cb.closest('.check-item').classList.add('checked');
+        }
+        cb.addEventListener('change', function() {
+          if (this.checked) {
+            this.closest('.check-item').classList.add('checked');
+          } else {
+            this.closest('.check-item').classList.remove('checked');
+          }
+          saveState();
+          updateProgress();
+        });
+      });
+      updateProgress();
+    }
 
-   function updateProgress() {
-     const all = document.querySelectorAll('.check-item input[type="checkbox"]');
-     const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked');
-     const percent = all.length ? Math.round((checked.length / all.length) * 100) : 0;
-     
-     const bar = document.getElementById('progress-bar');
-     const text = document.getElementById('progress-text');
-     if (bar) bar.style.width = percent + '%';
-     if (text) text.textContent = `${percent}% Packed (${checked.length}/${all.length})`;
-   }
+    function saveState() {
+      const state = {};
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+        state[cb.dataset.id] = cb.checked;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
 
-   function checkAll(val) {
-     document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
-       cb.checked = val;
-       if (val) {
-         cb.closest('.check-item').classList.add('checked');
-       } else {
-         cb.closest('.check-item').classList.remove('checked');
-       }
-     });
-     saveState();
-     updateProgress();
-   }
+    function updateProgress() {
+      const all = document.querySelectorAll('.check-item input[type="checkbox"]');
+      const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked');
+      const percent = all.length ? Math.round((checked.length / all.length) * 100) : 0;
+      
+      const bar = document.getElementById('progress-bar');
+      const text = document.getElementById('progress-text');
+      if (bar) bar.style.width = percent + '%';
+      if (text) text.textContent = `${percent}% Packed (${checked.length}/${all.length})`;
+    }
 
-   document.addEventListener('DOMContentLoaded', initChecklist);
- </script>
+    function checkAll(val) {
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+        cb.checked = val;
+        if (val) {
+          cb.closest('.check-item').classList.add('checked');
+        } else {
+          cb.closest('.check-item').classList.remove('checked');
+        }
+      });
+      saveState();
+      updateProgress();
+    }
+
+    document.addEventListener('DOMContentLoaded', initChecklist);
+  </script>
 </body>
 </html>
